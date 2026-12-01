@@ -1,9 +1,27 @@
 # AuthzProbe
 
+[![test](https://github.com/Wh1teHatUn1c0rn/AuthzProbe/actions/workflows/test.yml/badge.svg)](https://github.com/Wh1teHatUn1c0rn/AuthzProbe/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/Wh1teHatUn1c0rn/AuthzProbe)](https://github.com/Wh1teHatUn1c0rn/AuthzProbe/releases/latest)
+[![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](pyproject.toml)
+[![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)](pyproject.toml)
+[![license](https://img.shields.io/github/license/Wh1teHatUn1c0rn/AuthzProbe)](LICENSE)
+
 Finds broken authorization in REST APIs from their OpenAPI spec, using two ordinary user accounts.
 One Python file, standard library only.
 
 Only test APIs you own or are authorized to test.
+
+![AuthzProbe finding BOLA, missing authentication, BFLA and mass assignment in the practice API](docs/demo.svg)
+
+## Install
+
+```bash
+pipx install git+https://github.com/Wh1teHatUn1c0rn/AuthzProbe.git
+authzprobe --version
+```
+
+For YAML specs, install with the extra: `pipx install "authzprobe[yaml] @ git+https://github.com/Wh1teHatUn1c0rn/AuthzProbe.git"`.
+The wheel is also on the [latest release](https://github.com/Wh1teHatUn1c0rn/AuthzProbe/releases/latest), and `python3 authzprobe.py` works from a clone.
 
 ## What it checks
 
@@ -26,36 +44,21 @@ Read-only by default. Mass assignment needs `--allow-writes`. It then only edits
 ## Usage
 
 ```bash
-python3 authzprobe.py --spec openapi.json --base-url https://api.example.com \
+authzprobe --spec openapi.json --base-url https://api.example.com \
   --user-a "Authorization: Bearer <alice's token>" \
   --user-b "Authorization: Bearer <bob's token>"
 
 # include mass assignment tests, show every decision, save JSON
-python3 authzprobe.py --spec openapi.yaml --base-url https://api.example.com \
+authzprobe --spec openapi.yaml --base-url https://api.example.com \
   --user-a "Cookie: session=..." --user-b "Cookie: session=..." \
   --allow-writes -v -o findings.json
 ```
 
-- **Spec formats:** JSON works out of the box; YAML specs need `pip install pyyaml`.
+- **Spec formats:** JSON works out of the box; YAML specs need PyYAML (the `yaml` extra, or `pip install pyyaml`).
 - **Exit code:** 1 when anything is found.
 
-Example against the bundled demo:
-
-```text
-[*] Target http://127.0.0.1:8900
-[*] 12 operations in the spec
-[*] Learned IDs for user A: {'order': ['101', '102'], 'user': ['1'], 'invoice': ['301'], 'report': ['501'], ...}
-[*] Learned IDs for user B: {'order': ['201'], 'user': ['2'], 'invoice': ['401'], 'report': ['601'], ...}
-  [  HIGH] BOLA / IDOR: GET /api/users/{userId} - user B can read an object that belongs to user A
-  [  HIGH] mass assignment: PATCH /api/users/{userId} - user A set 'role' to 'admin', a field the API should not accept
-  [  HIGH] BOLA / IDOR: GET /api/orders/{orderId} - user B can read an object that belongs to user A
-  [  HIGH] missing authentication: GET /api/reports/{reportId} - answers without any credentials although the spec requires authentication
-  [  HIGH] BOLA / IDOR: GET /api/reports/{reportId} - user B can read an object that belongs to user A
-  [  HIGH] broken function level authorization: GET /api/admin/stats - an admin-looking operation answers to an ordinary user
-[*] 40 requests, 6 finding(s)
-```
-
-The demo's two correctly protected endpoints, `/api/invoices/{invoiceId}` and `/api/admin/users`, are not flagged.
+The demo image above is a real run against the bundled practice API, with `--allow-writes`.
+Its two correctly protected endpoints, `/api/invoices/{invoiceId}` and `/api/admin/users`, are not flagged.
 
 ## Practice target
 
@@ -77,7 +80,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The suite unit-tests the ID matching and spec parsing. It then probes the demo API and asserts the exact set of findings, so a false positive fails the build just like a miss. GitHub Actions runs it on Python 3.10 to 3.14.
+The suite unit-tests the ID matching and spec parsing. It then probes the demo API and asserts the exact set of findings, so a false positive fails the build just like a miss. GitHub Actions runs it on Python 3.10 to 3.14, then installs the built wheel in a clean virtual environment and probes the practice API with the `authzprobe` command.
 
 ## License
 

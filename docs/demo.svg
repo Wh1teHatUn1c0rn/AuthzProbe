@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="326" viewBox="0 0 1130 326" role="img" aria-label="authzprobe terminal output">
+<rect width="1130" height="326" rx="10" fill="#0d1117"/>
+<rect width="100%" height="32" rx="10" fill="#161b22"/><rect y="22" width="100%" height="10" fill="#161b22"/>
+<circle cx="20" cy="16" r="6" fill="#ff5f56"/><circle cx="40" cy="16" r="6" fill="#ffbd2e"/><circle cx="60" cy="16" r="6" fill="#27c93f"/>
+<text x="565" y="20" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">authzprobe</text>
+<text x="20" y="59" fill="#7ee787" font-weight="700" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">$ authzprobe --spec demo/openapi.json --base-url http://127.0.0.1:8900 --allow-writes \</text>
+<text x="20" y="79" fill="#c9d1d9" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">    --user-a "Authorization: Bearer alice-token" --user-b "Authorization: Bearer bob-token"</text>
+<text x="20" y="99" fill="#8b949e" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">[*] Target http://127.0.0.1:8900</text>
+<text x="20" y="119" fill="#8b949e" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">[*] 12 operations in the spec</text>
+<text x="20" y="139" fill="#8b949e" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">[*] Learned IDs for user A: {'me': ['1'], 'order': ['101', '102'], 'user': ['1'], 'invoice': ['301'], 'report': ['501']}</text>
+<text x="20" y="159" fill="#8b949e" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">[*] Learned IDs for user B: {'me': ['2'], 'order': ['201'], 'user': ['2'], 'invoice': ['401'], 'report': ['601']}</text>
+<text x="20" y="179" fill="#ff7b72" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">  [  HIGH] BOLA / IDOR: GET /api/users/{userId} - user B can read an object that belongs to user A</text>
+<text x="20" y="199" fill="#ff7b72" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">  [  HIGH] mass assignment: PATCH /api/users/{userId} - user A set 'role' to 'admin', a field the API should not accept</text>
+<text x="20" y="219" fill="#ff7b72" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">  [  HIGH] BOLA / IDOR: GET /api/orders/{orderId} - user B can read an object that belongs to user A</text>
+<text x="20" y="239" fill="#ff7b72" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">  [  HIGH] missing authentication: GET /api/reports/{reportId} - answers without any credentials although the spec requires authentication</text>
+<text x="20" y="259" fill="#ff7b72" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">  [  HIGH] BOLA / IDOR: GET /api/reports/{reportId} - user B can read an object that belongs to user A</text>
+<text x="20" y="279" fill="#ff7b72" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">  [  HIGH] broken function level authorization: GET /api/admin/stats - an admin-looking operation answers to an ordinary user</text>
+<text x="20" y="299" fill="#8b949e" font-weight="400" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" xml:space="preserve">[*] 40 requests, 6 finding(s)</text>
+</svg>

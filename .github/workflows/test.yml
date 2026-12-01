@@ -18,3 +18,27 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install build && python -m build
+      - name: Install the wheel in a clean virtual environment and probe the demo API
+        run: |
+          python -m venv /tmp/clean
+          /tmp/clean/bin/pip install dist/*.whl
+          /tmp/clean/bin/authzprobe --version
+          python demo/vulnerable_api.py 8900 &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:8900/openapi.json >/dev/null && break; sleep 0.5; done
+          set +e
+          (cd /tmp && /tmp/clean/bin/authzprobe --spec "$GITHUB_WORKSPACE/demo/openapi.json" \
+            --base-url http://127.0.0.1:8900 \
+            --user-a "Authorization: Bearer alice-token" --user-b "Authorization: Bearer bob-token")
+          code=$?
+          set -e
+          # exit code 1 means findings, which the vulnerable demo must produce
+          test "$code" -eq 1
