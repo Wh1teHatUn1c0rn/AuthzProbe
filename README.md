@@ -2,7 +2,7 @@
 
 [![test](https://github.com/Wh1teHatUn1c0rn/AuthzProbe/actions/workflows/test.yml/badge.svg)](https://github.com/Wh1teHatUn1c0rn/AuthzProbe/actions/workflows/test.yml)
 [![release](https://img.shields.io/github/v/release/Wh1teHatUn1c0rn/AuthzProbe)](https://github.com/Wh1teHatUn1c0rn/AuthzProbe/releases/latest)
-[![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)](pyproject.toml)
+[![python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue)](pyproject.toml)
 [![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)](pyproject.toml)
 [![license](https://img.shields.io/github/license/Wh1teHatUn1c0rn/AuthzProbe)](LICENSE)
 
