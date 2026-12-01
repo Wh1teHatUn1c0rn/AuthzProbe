@@ -82,6 +82,15 @@ pytest
 
 The suite unit-tests the ID matching and spec parsing. It then probes the demo API and asserts the exact set of findings, so a false positive fails the build just like a miss. GitHub Actions runs it on Python 3.10 to 3.14, then installs the built wheel in a clean virtual environment and probes the practice API with the `authzprobe` command.
 
+## Verifying a download
+
+Release files are built by GitHub Actions, which signs a record of how each one was built.
+To check that a file you downloaded came from this repository's CI, use the GitHub CLI:
+
+```bash
+gh attestation verify authzprobe-1.0.0-py3-none-any.whl --repo Wh1teHatUn1c0rn/AuthzProbe
+```
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
