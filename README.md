@@ -77,7 +77,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The suite unit-tests the ID matching and spec parsing. It then probes the demo API and asserts the exact set of findings, so a false positive fails the build just like a miss. GitHub Actions runs it on Python 3.9 to 3.13.
+The suite unit-tests the ID matching and spec parsing. It then probes the demo API and asserts the exact set of findings, so a false positive fails the build just like a miss. GitHub Actions runs it on Python 3.10 to 3.14.
 
 ## License
 
