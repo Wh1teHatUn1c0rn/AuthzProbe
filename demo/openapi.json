@@ -1,0 +1,73 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "AuthzProbe demo shop", "version": "1.0.0"},
+  "servers": [{"url": "http://127.0.0.1:8900"}],
+  "security": [{"bearerAuth": []}],
+  "paths": {
+    "/api/health": {
+      "get": {"operationId": "health", "security": [], "responses": {"200": {"description": "OK"}}}
+    },
+    "/api/me": {
+      "get": {"operationId": "getMe", "tags": ["users"],
+              "responses": {"200": {"description": "Signed-in user", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/User"}}}}}}
+    },
+    "/api/users/{userId}": {
+      "parameters": [{"name": "userId", "in": "path", "required": true, "schema": {"type": "integer"}}],
+      "get": {"operationId": "getUser", "tags": ["users"],
+              "responses": {"200": {"description": "A user", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/User"}}}}}},
+      "patch": {"operationId": "updateUser", "tags": ["users"],
+                "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserUpdate"}}}},
+                "responses": {"200": {"description": "Updated user"}}}
+    },
+    "/api/orders": {
+      "get": {"operationId": "listOrders", "tags": ["orders"],
+              "responses": {"200": {"description": "Your orders", "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Order"}}}}}}}
+    },
+    "/api/orders/{orderId}": {
+      "get": {"operationId": "getOrder", "tags": ["orders"],
+              "parameters": [{"name": "orderId", "in": "path", "required": true, "schema": {"type": "integer"}}],
+              "responses": {"200": {"description": "An order"}}}
+    },
+    "/api/invoices": {
+      "get": {"operationId": "listInvoices", "tags": ["invoices"], "responses": {"200": {"description": "Your invoices"}}}
+    },
+    "/api/invoices/{invoiceId}": {
+      "get": {"operationId": "getInvoice", "tags": ["invoices"],
+              "parameters": [{"name": "invoiceId", "in": "path", "required": true, "schema": {"type": "integer"}}],
+              "responses": {"200": {"description": "An invoice"}}}
+    },
+    "/api/reports": {
+      "get": {"operationId": "listReports", "tags": ["reports"], "responses": {"200": {"description": "Your reports"}}}
+    },
+    "/api/reports/{reportId}": {
+      "get": {"operationId": "getReport", "tags": ["reports"],
+              "parameters": [{"name": "reportId", "in": "path", "required": true, "schema": {"type": "integer"}}],
+              "responses": {"200": {"description": "A report"}}}
+    },
+    "/api/admin/stats": {
+      "get": {"operationId": "adminStats", "tags": ["admin"], "responses": {"200": {"description": "Shop statistics"}}}
+    },
+    "/api/admin/users": {
+      "get": {"operationId": "adminListUsers", "tags": ["admin"], "responses": {"200": {"description": "All users"}}}
+    }
+  },
+  "components": {
+    "securitySchemes": {"bearerAuth": {"type": "http", "scheme": "bearer"}},
+    "schemas": {
+      "User": {"type": "object", "properties": {
+        "id": {"type": "integer", "readOnly": true},
+        "username": {"type": "string", "readOnly": true},
+        "email": {"type": "string"},
+        "displayName": {"type": "string"},
+        "role": {"type": "string", "enum": ["user", "admin"], "readOnly": true}}},
+      "UserUpdate": {"type": "object", "properties": {
+        "email": {"type": "string"},
+        "displayName": {"type": "string"}}},
+      "Order": {"type": "object", "properties": {
+        "id": {"type": "integer", "readOnly": true},
+        "userId": {"type": "integer", "readOnly": true},
+        "item": {"type": "string"},
+        "total": {"type": "number"}}}
+    }
+  }
+}
